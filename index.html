@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #2874f0;
+            --secondary-color: #fb641b;
+            --accent-color: #ff9f00;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .hero-slider {
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slick-arrow {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            cursor: pointer;
+        }
+        
+        .slick-prev {
+            left: 10px;
+        }
+        
+        .slick-next {
+            right: 10px;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+            transition: all 0.3s;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 0 0 0.5rem 0;
+        }
+        
+        .rating {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.2rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-hide {
+                display: none;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            .hero-section {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Top Header -->
+    <div class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-2 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center">
+                <div class="text-3xl font-bold text-blue-600 mr-4">Flipkart</div>
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="Search for products, brands and more" class="w-96 h-10 px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:border-blue-500">
+                    <button class="absolute right-0 top-0 h-10 w-12 bg-blue-500 text-white flex items-center justify-center rounded-sm">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6 mt-2 md:mt-0">
+                <button class="text-blue-600 font-medium hover:text-blue-800">Login</button>
+                <button class="text-blue-600 font-medium hover:text-blue-800">More <i class="fas fa-chevron-down ml-1"></i></button>
+                <button class="text-blue-600 font-medium hover:text-blue-800 flex items-center">
+                    <i class="fas fa-shopping-cart mr-1"></i> Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto py-2 hide-scrollbar">
+                <a href="#" class="px-4 py-1 whitespace-nowrap font-medium hover:text-blue-600">Home</a>
+                <div class="dropdown relative px-4 py-1">
+                    <button class="font-medium hover:text-blue-600 whitespace-nowrap">Electronics <i class="fas fa-chevron-down ml-1"></i></button>
+                    <div class="dropdown-menu absolute hidden w-48 bg-white shadow-lg rounded-md mt-1 z-10">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Mobiles</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Laptops</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Headphones</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Televisions</a>
+                    </div>
+                </div>
+                <div class="dropdown relative px-4 py-1">
+                    <button class="font-medium hover:text-blue-600 whitespace-nowrap">Fashion <i class="fas fa-chevron-down ml-1"></i></button>
+                    <div class="dropdown-menu absolute hidden w-48 bg-white shadow-lg rounded-md mt-1 z-10">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Men's Clothing</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Women's Clothing</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Footwear</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">Watches</a>
+                    </div>
+                </div>
+                <a href="#" class="px-4 py-1 whitespace-nowrap font-medium hover:text-blue-600">Home & Furniture</a>
+                <a href="#" class="px-4 py-1 whitespace-nowrap font-medium hover:text-blue-600">Appliances</a>
+                <a href="#" class="px-4 py-1 whitespace-nowrap font-medium hover:text-blue-600">Beauty & Toys</a>
+                <a href="#" class="px-4 py-1 whitespace-nowrap font-medium hover:text-blue-600">Grocery</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <div class="container mx-auto px-4 py-4 hero-section">
+        <div class="flex flex-col lg:flex-row gap-4">
+            <!-- Categories Sidebar -->
+            <div class="hidden lg:block w-64 bg-white p-4 rounded-sm shadow-sm">
+                <h3 class="font-bold text-lg mb-4">Categories</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-600">Electronics</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Clothing</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Home & Kitchen</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Beauty</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Sports</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Books</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Toys</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Furniture</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Jewelry</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Slider -->
+            <div class="flex-1 relative overflow-hidden rounded-sm">
+                <div class="hero-slider flex transition-transform duration-300 ease-in-out">
+                    <div class="min-w-full">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f04e4378-d508-48a3-869a-d3dad32493c9.png" alt="Flipkart summer sale banner with electronics and fashion deals" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="min-w-full">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e049cb56-2565-4e14-87aa-a4fe027fe935.png" alt="Flipkart mobile sale banner showcasing latest smartphones" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="min-w-full">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/69573a1a-1c91-454f-960b-ae3eed081eaa.png" alt="Flipkart fashion fest banner with clothing and accessories" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+                <button class="slick-arrow slick-prev absolute top-1/2 left-4 transform -translate-y-1/2">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slick-arrow slick-next absolute top-1/2 right-4 transform -translate-y-1/2">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="w-2 h-2 rounded-full bg-white opacity-50 dot"></button>
+                    <button class="w-2 h-2 rounded-full bg-white opacity-50 dot"></button>
+                    <button class="w-2 h-2 rounded-full bg-white opacity-50 dot"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deals of the Day -->
+    <div class="container mx-auto px-4 py-4 bg-white rounded-sm shadow-sm mt-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Deals of the Day</h2>
+            <button class="text-blue-600 hover:text-blue-800 flex items-center">
+                View All <i class="fas fa-chevron-right ml-1"></i>
+            </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Product Cards -->
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">65% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b195d413-147a-45c1-8c2d-719a9263a8b3.png" alt="OnePlus Nord CE 3 Lite 5G (Pastel Lime, 8GB RAM, 128GB Storage)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">OnePlus Nord CE 3 Lite 5G (Pastel Lime, 8GB RAM, 128GB Storage)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.3</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">5,243 Ratings</div>
+                <div class="font-bold text-lg">₹19,999</div>
+                <div class="text-gray-500 text-xs line-through">₹25,999</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">60% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f88e1a57-c3d3-4b27-a946-7171744d70f4.png" alt="Mi Notebook Pro (Intel Core i5, 8GB RAM, 512GB SSD)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Mi Notebook Pro (Intel Core i5, 8GB RAM, 512GB SSD)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.1</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">3,827 Ratings</div>
+                <div class="font-bold text-lg">₹39,999</div>
+                <div class="text-gray-500 text-xs line-through">₹59,999</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">55% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c070f021-40bc-40ea-9296-1a140732ab07.png" alt="Sony WH-1000XM4 Wireless Noise Cancelling Headphones" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Sony WH-1000XM4 Wireless Noise Cancelling Headphones</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.6</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">8,432 Ratings</div>
+                <div class="font-bold text-lg">₹19,990</div>
+                <div class="text-gray-500 text-xs line-through">₹29,990</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">50% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/89c59b2c-ac81-4740-91af-48a3674f4f52.png" alt="Nike Air Max 270 Men's Running Shoes (Black/White)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Nike Air Max 270 Men's Running Shoes (Black/White)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.3</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">2,543 Ratings</div>
+                <div class="font-bold text-lg">₹6,495</div>
+                <div class="text-gray-500 text-xs line-through">₹12,995</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">40% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0c840d5a-0c6e-4164-9d2e-0e03232cb0ad.png" alt="Samsung Galaxy Watch4 Classic (46mm, Bluetooth, Black)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Samsung Galaxy Watch4 Classic (46mm, Bluetooth, Black)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.4</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">4,321 Ratings</div>
+                <div class="font-bold text-lg">₹18,999</div>
+                <div class="text-gray-500 text-xs line-through">₹29,999</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="discount-badge">35% off</div>
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f8a43124-6e37-4544-8e60-e3620d0b55f3.png" alt="Philips 55" 4K UHD Smart Android TV (55PUS8506)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Philips 55" 4K UHD Smart Android TV (55PUS8506)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.2</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">1,876 Ratings</div>
+                <div class="font-bold text-lg">₹44,999</div>
+                <div class="text-gray-500 text-xs line-through">₹69,999</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trending Products -->
+    <div class="container mx-auto px-4 py-4 bg-white rounded-sm shadow-sm mt-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Trending Products</h2>
+            <button class="text-blue-600 hover:text-blue-800 flex items-center">
+                View All <i class="fas fa-chevron-right ml-1"></i>
+            </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Product Cards -->
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3fac42a3-9601-4097-87f7-f0d0503c9b64.png" alt="Apple iPhone 14 (128GB, Midnight Black)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Apple iPhone 14 (128GB, Midnight Black)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.7</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">12,543 Ratings</div>
+                <div class="font-bold text-lg">₹69,999</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7fb23dbe-f39e-499e-88e5-5927002dfcaf.png" alt="Bose QuietComfort 35 II Wireless Headphones" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Bose QuietComfort 35 II Wireless Headphones</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.5</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">7,321 Ratings</div>
+                <div class="font-bold text-lg">₹24,990</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/af9bb6c8-1cb0-4b20-878b-87d1ed630f56.png" alt="Adidas Men's Running Shoes (Black/Grey)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Adidas Men's Running Shoes (Black/Grey)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.2</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">3,987 Ratings</div>
+                <div class="font-bold text-lg">₹5,999</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1b9e0ffa-30f1-4f4d-99ae-e6f3459655b6.png" alt="Canon EOS R50 Mirrorless Camera (Black)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Canon EOS R50 Mirrorless Camera (Black)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.4</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">2,543 Ratings</div>
+                <div class="font-bold text-lg">₹56,990</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cee3d7ae-8379-455c-a219-e356b8ff1839.png" alt="HP 15s (Intel Core i3, 8GB RAM, 512GB SSD)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">HP 15s (Intel Core i3, 8GB RAM, 512GB SSD)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.0</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">4,321 Ratings</div>
+                <div class="font-bold text-lg">₹34,990</div>
+            </div>
+            
+            <div class="product-card bg-white p-3 rounded-sm shadow-sm cursor-pointer relative">
+                <div class="flex justify-center mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bdd1f5c1-2752-48f8-a654-f6bbaac6feb8.png" alt="Realme Narzo 50 (Racing Blue, 4GB RAM, 64GB Storage)" class="h-40 object-contain">
+                </div>
+                <h3 class="text-sm font-medium mb-1 line-clamp-2">Realme Narzo 50 (Racing Blue, 4GB RAM, 64GB Storage)</h3>
+                <div class="rating inline-flex mb-1">
+                    <span>4.1</span>
+                    <i class="fas fa-star text-xs"></i>
+                </div>
+                <div class="text-gray-500 text-xs mb-1">5,678 Ratings</div>
+                <div class="font-bold text-lg">₹10,999</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="container mx-auto px-4 py-4 bg-white rounded-sm shadow-sm mt-4">
+        <h2 class="text-xl font-bold mb-4">Shop by Category</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <a href="#" class="category-card flex flex-col items-center p-4 rounded-sm hover:shadow-md cursor-pointer">
+                <div class="bg-gray-100 p-4 rounded-full mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2639bafc-dd14-42a8-aa32-9751a5bab193.png" alt="Mobile phone icon" class="h-16">
+                </div>
+                <span class="text-sm font-medium">Mobiles</span>
+            </a>
+            
+            <a href="#" class="category-card flex flex-col items-center p-4 rounded-sm hover:shadow-md cursor-pointer">
+                <div class="bg-gray-100 p-4 rounded-full mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f5a2757-d6bc-49ba-88d0-1ecf7c0a9d44.png" alt="Laptop icon" class="h-16">
+                </div>
+                <span class="text-sm font-medium">Laptops</span>
+            </a>
+            
+            <a href="#" class="category-card flex flex-col items-center p-4 rounded-sm hover:shadow-md cursor-pointer">
+                <div class="bg-gray-100 p-4 rounded-full mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b83e7bc3-3009-4e58-ac09-b3867f37f9a0.png" alt="T-shirt icon" class="h-16">
+                </div>
+                <span class="text-sm font-medium">Fashion</span>
+            </a>
+            
+            <a href="#" class="category-card flex flex-col items-center p-4 rounded-sm hover:shadow-md cursor-pointer">
+                <div class="bg-gray-100 p-4 rounded-full mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/710e96a8-7ace-4aa9-9f0d-d5762718e86c.png" alt="TV icon" class="h-16">
+                </div>
+                <span class="text-sm font-medium">Televisions</span>
+            </a>
+            
+            <a href="#" class="category-card flex flex-col items-center p-4 rounded-sm hover:shadow-md cursor-pointer">
+                <div class="bg-gray-100 p-4 rounded-full mb-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d5ead533-fe43-4a2f-bb34-181fe3708299.png" alt="Sofa icon" class="h-16">
+                </div>
+                <span class="text-sm font-medium">Furniture</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-10">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                <!-- About -->
+                <div class="col-span-2">
+                    <h3 class="text-lg font-bold mb-4">Flipkart</h3>
+                    <p class="text-sm text-gray-400 mb-4">Flipkart is one of the biggest brands in the Indian e-commerce space. Flipkart is known for its customer-centric approach.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Help -->
+                <div>
+                    <h4 class="font-bold mb-4">Help</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">Payments</a></li>
+                        <li><a href="#" class="hover:text-white">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white">Cancellation & Returns</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Consumer Policy -->
+                <div>
+                    <h4 class="font-bold mb-4">Consumer Policy</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms Of Use</a></li>
+                        <li><a href="#" class="hover:text-white">Security</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">Flipkart Internet Private Limited</a></li>
+                        <li><a href="#" class="hover:text-white">Buildings Alyssa, Begonia & Clove</a></li>
+                        <li><a href="#" class="hover:text-white">Bengaluru, Karnataka 560103</a></li>
+                        <li><a href="#" class="hover:text-white">help@flipkart.com</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Mail Us -->
+                <div>
+                    <h4 class="font-bold mb-4">Mail Us</h4>
+                    <p class="text-gray-400 text-sm">For any queries, email us at help@flipkart.com</p>
+                </div>
+                
+                <!-- Registered Office Address -->
+                <div>
+                    <h4 class="font-bold mb-4">Registered Office Address</h4>
+                    <p class="text-gray-400 text-sm">Flipkart Internet Private Limited, Buildings Alyssa, Begonia & Clove, Bengaluru, Karnataka 560103</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-briefcase mr-2"></i>
+                    <span class="text-sm">Sell On Flipkart</span>
+                </div>
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-star mr-2"></i>
+                    <span class="text-sm">Advertise</span>
+                </div>
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-gift mr-2"></i>
+                    <span class="text-sm">Gift Cards</span>
+                </div>
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-question-circle mr-2"></i>
+                    <span class="text-sm">Help Center</span>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2023 Flipkart Clone. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg md:hidden flex justify-around py-2 z-50">
+        <a href="#" class="flex flex-col items-center text-blue-600">
+            <i class="fas fa-home"></i>
+            <span class="text-xs mt-1">Home</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-th-large"></i>
+            <span class="text-xs mt-1">Categories</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-search"></i>
+            <span class="text-xs mt-1">Search</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="text-xs mt-1">Cart</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-user"></i>
+            <span class="text-xs mt-1">Account</span>
+        </a>
+    </div>
+
+    <script>
+        // Hero Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slider > div');
+        const dots = document.querySelectorAll('.dot');
+        
+        function showSlide(index) {
+            // Update slide position
+            document.querySelector('.hero-slider').style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-white', i === index);
+                dot.classList.toggle('opacity-50', i !== index);
+            });
+            
+            currentSlide = index;
+        }
+        
+        // Event listeners for arrow buttons
+        document.querySelector('.slick-prev').addEventListener('click', () => {
+            showSlide((currentSlide - 1 + slides.length) % slides.length);
+        });
+        
+        document.querySelector('.slick-next').addEventListener('click', () => {
+            showSlide((currentSlide + 1) % slides.length);
+        });
+        
+        // Event listeners for dots
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => showSlide(i));
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            showSlide((currentSlide + 1) % slides.length);
+        }, 5000);
+        
+        // Initialize first slide
+        showSlide(0);
+        
+        // Mobile search toggle
+        const mobileSearchBtn = document.querySelector('.mobile-search-btn');
+        const mobileSearchBar = document.querySelector('.mobile-search-bar');
+        
+        if (mobileSearchBtn) {
+            mobileSearchBtn.addEventListener('click', () => {
+                mobileSearchBar.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
+```
